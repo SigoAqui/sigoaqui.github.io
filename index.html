@@ -1,1 +1,359 @@
-<hola>Hola</hola>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sigo aquí · Editorial independiente desde la diáspora</title>
+  <meta name="description" content="Sigo aquí es una editorial independiente desde la diáspora que publica a autoras, escritoras y poetas latinoamericanas y caribeñas.">
+  <meta property="og:title" content="Sigo aquí · Editorial independiente desde la diáspora">
+  <meta property="og:description" content="Publicamos voces de autoras latinoamericanas y caribeñas. Convocatoria abierta: poesía, narrativa y proyectos experimentales.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family: 'Micky'; src: url('fonts/Micky-Regular.woff2') format('woff2'); font-display: swap; }
+    @font-face { font-family: 'Micky Outline'; src: url('fonts/Micky-OutlineMedium.woff2') format('woff2'); font-display: swap; }
+
+    :root {
+      /* Paleta C001, la misma de yaknel.com */
+      --azul: #59758b;
+      --verde: #578874;
+      --rosa: #ae787c;
+      --mostaza: #c8b439;
+      --lila: #ac92ac;
+      --tinta: #2d3b46;
+      --crema: #f7f3ea;
+      --titulos: 'Micky', Georgia, serif;
+      --texto: 'Alegreya Sans', 'Trebuchet MS', Verdana, sans-serif;
+      --menu: 'Montserrat', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--texto); font-size: 1.15rem; line-height: 1.6; color: var(--tinta); background: #fff; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--mostaza); color: var(--tinta); }
+    :focus-visible { outline: 3px solid var(--mostaza); outline-offset: 3px; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--titulos); font-weight: 400; margin: 0 0 .6em; }
+    h1 { font-size: clamp(3rem, 9vw, 6.5rem); line-height: 1; }
+    h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.15; }
+    h3 { font-size: 1.35rem; line-height: 1.25; }
+    p { margin: 0 0 1em; }
+    .contenedor { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+    .estrecho { width: min(720px, 100% - 3rem); margin-inline: auto; }
+    .centro { text-align: center; }
+    .subtitulo { font-family: var(--titulos); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; }
+    .etiqueta { font-family: var(--menu); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; margin-bottom: 1rem; display: inline-block; }
+
+    /* Saltar al contenido */
+    .saltar { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .6rem 1rem; background: var(--mostaza); color: var(--tinta); transition: top .15s; }
+    .saltar:focus { top: 1rem; }
+
+    /* Cabecera */
+    header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / .94); backdrop-filter: blur(10px); }
+    header.con-sombra { box-shadow: 0 10px 24px -18px rgb(45 59 70 / .5); }
+    .barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+    .logo { font-family: var(--titulos); font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1; color: var(--verde); text-decoration: none; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    .logo:hover { transform: rotate(-2deg) scale(1.03); }
+    nav ul { list-style: none; display: flex; gap: .2rem; margin: 0; padding: 0; }
+    nav a { font-family: var(--menu); font-weight: 300; font-size: .95rem; text-decoration: none; padding: .45rem .8rem; white-space: nowrap; }
+    nav a:hover { color: var(--verde); }
+    nav a.boton { padding: .5rem 1.1rem; color: #fff; }
+    .abrir-menu { display: none; background: none; border: 0; font: inherit; font-family: var(--menu); font-size: .95rem; color: var(--tinta); padding: .5rem; cursor: pointer; }
+    @media (max-width: 820px) {
+      .abrir-menu { display: block; }
+      nav ul { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; background: #fff; padding: 1rem 1.5rem 1.5rem; box-shadow: 0 16px 24px -18px rgb(45 59 70 / .5); }
+      nav ul.abierto { display: flex; }
+      nav a { display: block; padding: .7rem 0; font-size: 1.05rem; }
+      nav a.boton { display: inline-block; margin-top: .5rem; padding: .6rem 1.3rem; }
+    }
+
+    /* Botones */
+    .boton { display: inline-block; background: var(--verde); color: #fff; border: 0; border-radius: 999px; padding: .75rem 1.6rem; font-family: var(--texto); font-size: 1.05rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: transform .3s cubic-bezier(.22,1,.36,1), background .25s; }
+    .boton:hover { transform: translateY(-2px); background: #4a7563; }
+    .boton.claro { background: #fff; color: var(--tinta); }
+    .boton.claro:hover { background: var(--crema); }
+    .boton.contorno { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+    .boton.contorno:hover { background: rgb(255 255 255 / .15); }
+
+    /* Franjas de color */
+    .franja { padding-block: 4.5rem; }
+    @media (min-width: 900px) { .franja { padding-block: 6rem; } }
+    .azul { background: var(--azul); color: #fff; }
+    .verde { background: var(--verde); color: #fff; }
+    .rosa { background: var(--rosa); color: #fff; }
+    .mostaza { background: var(--mostaza); color: var(--tinta); }
+    .lila { background: var(--lila); color: var(--tinta); }
+    .crema { background: var(--crema); }
+
+    /* Portada */
+    .portada { padding-block: clamp(4rem, 12vw, 8rem); text-align: center; position: relative; overflow: hidden; }
+    .portada h1 { color: var(--verde); }
+    .portada .eco { font-family: var(--titulos); color: var(--rosa); font-size: clamp(1.2rem, 2.4vw, 1.6rem); display: block; margin-bottom: 1rem; }
+    .portada .subtitulo { max-width: 40ch; margin: 0 auto 2rem; }
+    .portada .botones { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+    .portada .boton.contorno { color: var(--verde); }
+    .portada .boton.contorno:hover { background: var(--crema); }
+
+    /* Misión: texto + bloque de color */
+    .partido { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 900px) { .partido { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
+    .cita { font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.3; margin: 0; }
+
+    /* Tarjetas */
+    .tarjetas { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .tarjetas { grid-template-columns: repeat(3, 1fr); } }
+    .tarjeta { padding: 2rem 1.75rem; text-align: left; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    .tarjeta:hover { transform: translateY(-4px); }
+    .tarjeta p:last-child { margin-bottom: 0; }
+
+    /* Convocatoria */
+    .requisitos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; text-align: left; }
+    .requisitos li { padding-left: 1.6rem; position: relative; }
+    .requisitos li::before { content: '✳'; position: absolute; left: 0; color: var(--mostaza); }
+    form { display: grid; gap: 1.1rem; margin-top: 2.5rem; text-align: left; }
+    .fila { display: grid; gap: 1.1rem; }
+    @media (min-width: 640px) { .fila { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-family: var(--menu); font-size: .85rem; margin-bottom: .35rem; }
+    input, select, textarea { width: 100%; font: inherit; font-size: 1.05rem; color: var(--tinta); background: #fff; border: 1.5px solid #d9d3c5; border-radius: 0; padding: .7rem .8rem; }
+    input:focus, select:focus, textarea:focus { border-color: var(--verde); outline: none; }
+    textarea { min-height: 8rem; resize: vertical; }
+    .casilla { display: flex; gap: .7rem; align-items: flex-start; font-size: 1rem; }
+    .casilla input { width: auto; margin-top: .35rem; }
+    .casilla label { font-family: var(--texto); font-size: 1rem; margin: 0; }
+    .nota { font-size: .95rem; opacity: .85; }
+    .oculto { position: absolute; left: -9999px; }
+    .aviso { padding: 1rem 1.25rem; margin-top: 1rem; display: none; }
+    .aviso.ok { display: block; background: var(--verde); color: #fff; }
+    .aviso.error { display: block; background: var(--rosa); color: #fff; }
+
+    /* Catálogo */
+    .libros { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+    @media (min-width: 760px) { .libros { grid-template-columns: repeat(3, 1fr); } }
+    .libro { aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; text-align: left; }
+    .libro span { font-family: var(--menu); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+    .libro h3 { margin: .3rem 0 0; }
+
+    /* Pie */
+    footer { background: var(--tinta); color: #fff; padding-block: 3rem; font-size: 1rem; }
+    footer .pie { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center; }
+    footer .logo { color: #fff; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    footer a { text-decoration: none; opacity: .85; }
+    footer a:hover { opacity: 1; }
+
+    /* Animación al hacer scroll */
+    .aparece { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1); }
+    .aparece.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .aparece { opacity: 1; transform: none; transition: none; }
+      .boton, .tarjeta, .logo { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header id="cabecera">
+    <div class="contenedor barra">
+      <a class="logo" href="#inicio">Sigo aquí</a>
+      <nav aria-label="Menú principal">
+        <button class="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+        <ul id="menu">
+          <li><a href="#mision">Misión</a></li>
+          <li><a href="#publicamos">Qué publicamos</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#fundadora">Fundadora</a></li>
+          <li><a class="boton" href="#convocatoria">Envía tu manuscrito</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- PORTADA -->
+    <section class="portada" id="inicio">
+      <div class="estrecho">
+        <span class="eco">editorial independiente</span>
+        <h1>Sigo aquí</h1>
+        <p class="subtitulo">Desde la diáspora, publicamos las voces de autoras latinoamericanas y caribeñas.</p>
+        <div class="botones">
+          <a class="boton" href="#convocatoria">Convocatoria abierta</a>
+          <a class="boton contorno" href="#mision">Conoce el proyecto</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISIÓN -->
+    <section class="franja lila" id="mision">
+      <div class="contenedor partido aparece">
+        <div>
+          <span class="etiqueta">Misión</span>
+          <h2>Recuperar las voces que el mapa dejó afuera</h2>
+          <p>Sigo aquí es una editorial independiente nacida en la diáspora. Publicamos a autoras, escritoras y poetas latinoamericanas y caribeñas para recuperar, cuidar y hacer circular sus voces.</p>
+          <p>Creemos en el libro como un lugar donde quedarse: una forma de decir <em>sigo aquí</em> desde la distancia, la memoria y la lengua que nos acompaña.</p>
+        </div>
+        <p class="cita">«Escribir desde lejos también es una forma de volver.»</p>
+      </div>
+    </section>
+
+    <!-- QUÉ PUBLICAMOS -->
+    <section class="franja" id="publicamos">
+      <div class="contenedor centro aparece">
+        <span class="etiqueta">Qué publicamos</span>
+        <h2>Tres caminos para empezar</h2>
+        <p class="subtitulo estrecho">Abrimos primero para poesía, narrativa y proyectos experimentales.</p>
+        <div class="tarjetas">
+          <article class="tarjeta verde">
+            <h3>Poesía</h3>
+            <p>Poemarios, series y libros de poemas con una voz propia.</p>
+          </article>
+          <article class="tarjeta rosa">
+            <h3>Narrativa</h3>
+            <p>Cuento, novela corta, autoficción y prosa poética.</p>
+          </article>
+          <article class="tarjeta azul">
+            <h3>Experimental</h3>
+            <p>Textos híbridos, visuales o que no caben en un solo género.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVOCATORIA -->
+    <section class="franja crema" id="convocatoria">
+      <div class="estrecho centro aparece">
+        <span class="etiqueta">Open call</span>
+        <h2>Convocatoria abierta</h2>
+        <p class="subtitulo">Envíanos tu manuscrito.</p>
+        <ul class="requisitos">
+          <li>Recibimos obras de <strong>mujeres</strong> latinoamericanas y caribeñas, vivan donde vivan.</li>
+          <li>Géneros: <strong>poesía</strong>, <strong>narrativa</strong> o <strong>proyectos experimentales</strong>.</li>
+          <li>Obras inéditas, escritas principalmente en español.</li>
+          <li>Comparte tu manuscrito como enlace (Google Drive, Dropbox o similar) en PDF.</li>
+          <li>Leemos con calma: te escribiremos para contarte si seguimos adelante.</li>
+        </ul>
+
+        <!-- Para activar el formulario: crea uno gratis en formspree.io y cambia TU-CODIGO por tu ID -->
+        <form id="formulario" action="https://formspree.io/f/TU-CODIGO" method="POST">
+          <input type="hidden" name="_subject" value="Nuevo manuscrito · Sigo aquí">
+          <div class="oculto" aria-hidden="true"><label for="web">No rellenar</label><input id="web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <div class="fila">
+            <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required autocomplete="name"></div>
+            <div><label for="email">Correo</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="fila">
+            <div><label for="pais">País de origen</label><input id="pais" name="pais" required></div>
+            <div>
+              <label for="genero">Género</label>
+              <select id="genero" name="genero" required>
+                <option value="">Elige uno</option>
+                <option>Poesía</option>
+                <option>Narrativa</option>
+                <option>Proyecto experimental</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="titulo">Título de la obra</label><input id="titulo" name="titulo" required></div>
+          <div><label for="sinopsis">Sinopsis breve y unas líneas sobre ti</label><textarea id="sinopsis" name="sinopsis" required></textarea></div>
+          <div><label for="enlace">Enlace al manuscrito (PDF)</label><input id="enlace" name="enlace" type="url" placeholder="https://" required></div>
+          <div class="casilla">
+            <input id="acepto" name="acepto" type="checkbox" required>
+            <label for="acepto">Confirmo que la obra es mía e inédita, y acepto que Sigo aquí guarde estos datos solo para leer mi propuesta.</label>
+          </div>
+          <div><button class="boton" type="submit">Enviar manuscrito</button></div>
+          <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="franja" id="catalogo">
+      <div class="contenedor centro aparece">
+        <span class="etiqueta">Catálogo</span>
+        <h2>Nuestros libros</h2>
+        <p class="subtitulo estrecho">Los primeros títulos están en camino.</p>
+        <div class="libros">
+          <div class="libro mostaza"><span>Próximamente</span><h3>Primer título</h3></div>
+          <div class="libro rosa"><span>Próximamente</span><h3>Segundo título</h3></div>
+          <div class="libro azul"><span>Próximamente</span><h3>Tercer título</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNDADORA -->
+    <section class="franja verde" id="fundadora">
+      <div class="estrecho centro aparece">
+        <span class="etiqueta">Fundadora</span>
+        <h2>Yaknel Elorza</h2>
+        <p>Sigo aquí es un proyecto independiente fundado por Yaknel Elorza, escritora y poeta venezolana caribeña que vive en Berlín. Autora de <em>Bruma</em>, escribe entre el español, el inglés y el alemán, entre el exilio, la memoria y la cuerpa.</p>
+        <a class="boton claro" href="https://yaknel.github.io" target="_blank" rel="noopener">Conoce su trabajo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="contenedor pie">
+      <a class="logo" href="#inicio">Sigo aquí</a>
+      <ul>
+        <li><a href="#convocatoria">Convocatoria</a></li>
+        <li><a href="https://yaknel.substack.com" target="_blank" rel="noopener">Substack</a></li>
+      </ul>
+      <p style="margin:0">© <span id="anio">2026</span> Sigo aquí · Editorial independiente</p>
+    </div>
+  </footer>
+
+  <script>
+    // Menú en móvil
+    const boton = document.querySelector('.abrir-menu');
+    const menu = document.getElementById('menu');
+    boton.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('abierto');
+      boton.setAttribute('aria-expanded', abierto);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('abierto');
+      boton.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Sombra de la cabecera al bajar
+    const cabecera = document.getElementById('cabecera');
+    addEventListener('scroll', () => cabecera.classList.toggle('con-sombra', scrollY > 10), { passive: true });
+
+    // Aparición suave al hacer scroll
+    const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+
+    document.getElementById('anio').textContent = new Date().getFullYear();
+
+    // Envío del formulario sin salir de la página
+    const form = document.getElementById('formulario');
+    const aviso = document.getElementById('aviso');
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      aviso.className = 'aviso';
+      if (form.action.includes('TU-CODIGO')) {
+        aviso.textContent = 'El formulario aún no está activo. Vuelve pronto.';
+        aviso.classList.add('error');
+        return;
+      }
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error();
+        form.reset();
+        aviso.textContent = 'Gracias. Recibimos tu manuscrito y te escribiremos pronto.';
+        aviso.classList.add('ok');
+      } catch {
+        aviso.textContent = 'No se pudo enviar. Inténtalo de nuevo en unos minutos.';
+        aviso.classList.add('error');
+      }
+    });
+  </script>
+</body>
+</html>
