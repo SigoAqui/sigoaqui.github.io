@@ -262,10 +262,11 @@
           <li>Si tu obra conversa con nuestra línea editorial, te escribiremos para pedirte el manuscrito completo.</li>
         </ul>
 
-        <!-- Para activar el formulario: crea uno gratis en formspree.io y cambia TU-CODIGO por tu ID -->
-        <form id="formulario" class="formulario" data-gracias="Gracias. Recibimos tu propuesta y te escribiremos pronto." action="https://formspree.io/f/TU-CODIGO" method="POST">
+        <!-- Los formularios llegan al correo vía FormSubmit. Tras activarlo, cambia el correo de la URL por el código que te envían. -->
+        <form id="formulario" class="formulario" data-gracias="Gracias. Recibimos tu propuesta y te escribiremos pronto." action="https://formsubmit.co/ajax/Yaknel@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Nueva propuesta · Sigo aquí">
-          <div class="oculto" aria-hidden="true"><label for="web">No rellenar</label><input id="web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="_template" value="table">
+          <div class="oculto" aria-hidden="true"><label for="web">No rellenar</label><input id="web" name="_honey" tabindex="-1" autocomplete="off"></div>
           <div class="fila">
             <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required autocomplete="name"></div>
             <div><label for="email">Correo</label><input id="email" name="email" type="email" required autocomplete="email"></div>
@@ -284,7 +285,7 @@
           </div>
           <div><label for="titulo">Título de la obra</label><input id="titulo" name="titulo" required></div>
           <div><label for="sinopsis">Sinopsis de la obra y unas líneas sobre ti</label><textarea id="sinopsis" name="sinopsis" required></textarea></div>
-          <div><label for="enlace">Enlace a las 10 páginas (PDF en Google Drive, Dropbox o similar)</label><input id="enlace" name="enlace" type="url" placeholder="https://" required></div>
+          <div><label for="enlace">Enlace a las 10 páginas (PDF en Google Drive, Dropbox o similar)</label><input id="enlace" name="enlace" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="drive.google.com/…" required></div>
           <div class="casilla">
             <input id="acepto" name="acepto" type="checkbox" required>
             <label for="acepto">Confirmo que la obra es mía e inédita, y acepto que Sigo aquí guarde estos datos solo para leer mi propuesta.</label>
@@ -328,10 +329,10 @@
         <span class="etiqueta">Contacto</span>
         <h2>Contáctanos</h2>
         <p class="bajada">Para colaboraciones, prensa, librerías o cualquier pregunta, escríbenos.</p>
-        <!-- Usa el mismo código de Formspree que el formulario de propuestas (o uno nuevo) -->
-        <form class="formulario" action="https://formspree.io/f/TU-CODIGO" method="POST" data-gracias="Gracias por escribirnos. Te responderemos pronto.">
+        <form class="formulario" action="https://formsubmit.co/ajax/Yaknel@gmail.com" method="POST" data-gracias="Gracias por escribirnos. Te responderemos pronto.">
           <input type="hidden" name="_subject" value="Contacto · Sigo aquí">
-          <div class="oculto" aria-hidden="true"><label for="web2">No rellenar</label><input id="web2" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="_template" value="table">
+          <div class="oculto" aria-hidden="true"><label for="web2">No rellenar</label><input id="web2" name="_honey" tabindex="-1" autocomplete="off"></div>
           <div class="fila">
             <div><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" required autocomplete="name"></div>
             <div><label for="c-email">Correo</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
@@ -388,20 +389,26 @@
       form.addEventListener('submit', async (ev) => {
         ev.preventDefault();
         aviso.className = 'aviso';
-        if (form.action.includes('TU-CODIGO')) {
-          aviso.textContent = 'El formulario aún no está activo. Vuelve pronto.';
-          aviso.classList.add('error');
-          return;
+        // Si el enlace no empieza por http, se añade https:// automáticamente
+        const enlace = form.querySelector('[name="enlace"]');
+        if (enlace) {
+          const v = enlace.value.trim();
+          if (v && !/^https?:\/\//i.test(v)) enlace.value = 'https://' + v.replace(/^\/+/, '');
         }
+        const enviar = form.querySelector('button[type="submit"]');
+        enviar.disabled = true;
         try {
           const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-          if (!r.ok) throw new Error();
+          const datos = await r.json().catch(() => ({}));
+          if (!r.ok || String(datos.success) === 'false') throw new Error();
           form.reset();
           aviso.textContent = form.dataset.gracias;
           aviso.classList.add('ok');
         } catch {
           aviso.textContent = 'No se pudo enviar. Inténtalo de nuevo en unos minutos.';
           aviso.classList.add('error');
+        } finally {
+          enviar.disabled = false;
         }
       });
     });
