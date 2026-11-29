@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sigo aquí · Editorial independiente desde la diáspora</title>
-  <meta name="description" content="Sigo aquí es una editorial independiente desde la diáspora que publica a autoras, escritoras y poetas latinoamericanas y caribeñas.">
+  <meta name="description" content="Sigo aquí es una editorial independiente que publica a autoras, escritoras y poetas caribeñas y latinoamericanas.">
   <meta property="og:title" content="Sigo aquí · Editorial independiente desde la diáspora">
-  <meta property="og:description" content="Publicamos voces de autoras latinoamericanas y caribeñas. Convocatoria abierta: poesía, narrativa y proyectos experimentales.">
+  <meta property="og:description" content="Dando luz a las voces de autoras caribeñas y latinoamericanas. Convocatoria abierta: poesía, narrativa y proyectos experimentales.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +99,7 @@
     /* Misión: texto + bloque de color */
     .partido { display: grid; gap: 2.5rem; align-items: center; }
     @media (min-width: 900px) { .partido { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
+    .temas { list-style: none; padding: 0; margin: 0; font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.5; }
     .cita { font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.3; margin: 0; }
 
     /* Tarjetas */
@@ -166,7 +167,7 @@
           <li><a href="#publicamos">Qué publicamos</a></li>
           <li><a href="#catalogo">Catálogo</a></li>
           <li><a href="#fundadora">Fundadora</a></li>
-          <li><a class="boton" href="#convocatoria">Envía tu manuscrito</a></li>
+          <li><a class="boton" href="#convocatoria">Envía tu propuesta</a></li>
         </ul>
       </nav>
     </div>
@@ -179,7 +180,7 @@
       <div class="estrecho">
         <span class="eco">editorial independiente</span>
         <h1>Sigo aquí</h1>
-        <p class="subtitulo">Desde la diáspora, publicamos las voces de autoras latinoamericanas y caribeñas.</p>
+        <p class="subtitulo">Dando luz a las voces de autoras caribeñas y latinoamericanas.</p>
         <div class="botones">
           <a class="boton" href="#convocatoria">Convocatoria abierta</a>
           <a class="boton contorno" href="#mision">Conoce el proyecto</a>
@@ -192,11 +193,20 @@
       <div class="contenedor partido aparece">
         <div>
           <span class="etiqueta">Misión</span>
-          <h2>Recuperar las voces que el mapa dejó afuera</h2>
-          <p>Sigo aquí es una editorial independiente nacida en la diáspora. Publicamos a autoras, escritoras y poetas latinoamericanas y caribeñas para recuperar, cuidar y hacer circular sus voces.</p>
-          <p>Creemos en el libro como un lugar donde quedarse: una forma de decir <em>sigo aquí</em> desde la distancia, la memoria y la lengua que nos acompaña.</p>
+          <h2>Tejer la memoria con hilos invisibles</h2>
+          <p>Sigo aquí es una editorial independiente que publica a autoras, escritoras y poetas caribeñas y latinoamericanas. Empezamos por el Caribe —Venezuela, República Dominicana, Puerto Rico— y desde ahí nos abrimos al resto del continente.</p>
+          <p>Publicamos para que la memoria no se pierda. Cada libro es un hilo que une lo que fuimos con lo que seguimos siendo: historias mágicas, la cuerpa que recuerda, lo que se dijo bajito y aún respira. Una forma de decir <em>sigo aquí</em>.</p>
         </div>
-        <p class="cita">«Escribir desde lejos también es una forma de volver.»</p>
+        <div>
+          <span class="etiqueta">Lo que nos mueve</span>
+          <ul class="temas">
+            <li>La memoria</li>
+            <li>La cuerpa</li>
+            <li>Historias personales</li>
+            <li>Historias migratorias</li>
+            <li>Lo mágico</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -228,18 +238,19 @@
       <div class="estrecho centro aparece">
         <span class="etiqueta">Open call</span>
         <h2>Convocatoria abierta</h2>
-        <p class="subtitulo">Envíanos tu manuscrito.</p>
+        <p class="subtitulo">Envíanos una sinopsis y 10 páginas de tu obra.</p>
         <ul class="requisitos">
-          <li>Recibimos obras de <strong>mujeres</strong> latinoamericanas y caribeñas, vivan donde vivan.</li>
+          <li>Recibimos obras de <strong>mujeres caribeñas y latinoamericanas</strong>.</li>
           <li>Géneros: <strong>poesía</strong>, <strong>narrativa</strong> o <strong>proyectos experimentales</strong>.</li>
-          <li>Obras inéditas, escritas principalmente en español.</li>
-          <li>Comparte tu manuscrito como enlace (Google Drive, Dropbox o similar) en PDF.</li>
-          <li>Leemos con calma: te escribiremos para contarte si seguimos adelante.</li>
+          <li>Temas que nos llaman: la memoria, la cuerpa, las historias personales y migratorias.</li>
+          <li>Obras inéditas, escritas en español.</li>
+          <li>En esta primera etapa pedimos solo una <strong>sinopsis</strong> y <strong>10 páginas</strong> de la obra, en PDF.</li>
+          <li>Si tu obra conversa con nuestra línea editorial, te escribiremos para pedirte el manuscrito completo.</li>
         </ul>
 
         <!-- Para activar el formulario: crea uno gratis en formspree.io y cambia TU-CODIGO por tu ID -->
         <form id="formulario" action="https://formspree.io/f/TU-CODIGO" method="POST">
-          <input type="hidden" name="_subject" value="Nuevo manuscrito · Sigo aquí">
+          <input type="hidden" name="_subject" value="Nueva propuesta · Sigo aquí">
           <div class="oculto" aria-hidden="true"><label for="web">No rellenar</label><input id="web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
           <div class="fila">
             <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required autocomplete="name"></div>
@@ -258,13 +269,13 @@
             </div>
           </div>
           <div><label for="titulo">Título de la obra</label><input id="titulo" name="titulo" required></div>
-          <div><label for="sinopsis">Sinopsis breve y unas líneas sobre ti</label><textarea id="sinopsis" name="sinopsis" required></textarea></div>
-          <div><label for="enlace">Enlace al manuscrito (PDF)</label><input id="enlace" name="enlace" type="url" placeholder="https://" required></div>
+          <div><label for="sinopsis">Sinopsis de la obra y unas líneas sobre ti</label><textarea id="sinopsis" name="sinopsis" required></textarea></div>
+          <div><label for="enlace">Enlace a las 10 páginas (PDF en Google Drive, Dropbox o similar)</label><input id="enlace" name="enlace" type="url" placeholder="https://" required></div>
           <div class="casilla">
             <input id="acepto" name="acepto" type="checkbox" required>
             <label for="acepto">Confirmo que la obra es mía e inédita, y acepto que Sigo aquí guarde estos datos solo para leer mi propuesta.</label>
           </div>
-          <div><button class="boton" type="submit">Enviar manuscrito</button></div>
+          <div><button class="boton" type="submit">Enviar propuesta</button></div>
           <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -347,7 +358,7 @@
         const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!r.ok) throw new Error();
         form.reset();
-        aviso.textContent = 'Gracias. Recibimos tu manuscrito y te escribiremos pronto.';
+        aviso.textContent = 'Gracias. Recibimos tu propuesta y te escribiremos pronto.';
         aviso.classList.add('ok');
       } catch {
         aviso.textContent = 'No se pudo enviar. Inténtalo de nuevo en unos minutos.';
