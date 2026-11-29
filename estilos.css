@@ -111,14 +111,15 @@ nav a.boton { padding: .5rem 1.1rem; color: #fff; }
 .manus { display: grid; gap: 3rem; align-items: center; }
 @media (min-width: 860px) { .manus { grid-template-columns: 1.2fr 1fr; gap: 5rem; } }
 .manus-texto p { max-width: 44ch; margin-bottom: 1.8rem; }
-.generos { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-.generos li { display: flex; align-items: center; gap: 1.3rem; padding: 1.1rem 1.4rem; background: #fff; color: var(--tinta); border-radius: 999px; transition: transform .4s cubic-bezier(.22,1,.36,1); }
-.generos li:hover { transform: translateX(6px); }
-.generos svg { width: 2.4rem; height: 2.4rem; flex: none; }
-.generos div { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 1rem; }
-.generos h3 { margin: 0; font-size: 1.3rem; }
-.estado-pill { font-family: var(--menu); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; background: var(--verde); color: #fff; padding: .35rem .8rem; border-radius: 999px; }
-.estado-pill.cerrado { background: var(--rosa); }
+.estado-titulo { font-size: 1.3rem; margin-bottom: 1.4rem; }
+.generos { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.4rem; }
+.generos li { display: flex; align-items: center; gap: 1.2rem; font-size: 1.2rem; }
+.generos svg { width: 2.6rem; height: 2.6rem; flex: none; color: var(--mostaza); transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.generos li:hover svg { transform: rotate(-10deg) scale(1.08); }
+.generos strong { font-family: var(--titulos); font-weight: 400; font-size: 1.35rem; }
+.generos em { font-style: normal; font-family: var(--menu); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
+.lista-envio { margin: 0 0 1rem; padding-left: 1.2rem; }
+.correo { color: var(--mostaza); font-weight: 500; }
 /* Página de manuscritos */
 .portada-corta { padding-block: clamp(3.5rem, 9vw, 6rem); }
 .recepcion { display: grid; gap: 3rem 5rem; }

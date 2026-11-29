@@ -38,67 +38,32 @@
       <div class="estrecho">
         <span class="eco">manuscritos</span>
         <h1>Queremos leerte</h1>
-        <p class="subtitulo">Envíanos una sinopsis y 10 páginas de tu obra.</p>
+        <p class="subtitulo">Envíanos una sinopsis y 10 páginas de tu obra por correo.</p>
       </div>
     </section>
 
-    <section class="franja azul">
+    <section class="franja verde" id="enviar">
       <div class="contenedor recepcion aparece">
         <div>
           <h2>Estado de recepción</h2>
           <ul class="generos">
-            <li><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="var(--rosa)" stroke-width="6" stroke-linecap="round"><path d="M20 5v30M7 12l26 16M33 12L7 28"/></svg><div><h3>Poesía</h3><span class="estado-pill">Abierto</span></div></li>
-            <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c9 0 16 6 16 15 0 10-7 17-16 17S4 29 4 20 11 4 20 4z" fill="var(--mostaza)"/></svg><div><h3>Narrativa</h3><span class="estado-pill">Abierto</span></div></li>
-            <li><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="var(--lila)" stroke-width="7" stroke-linecap="round"><path d="M9 7c7 9 14 18 22 27M31 7C24 16 17 25 9 34"/></svg><div><h3>Experimental</h3><span class="estado-pill">Abierto</span></div></li>
+            <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 6C26 9 15 19 11 35"/><path d="M40 6c1 9-4 18-14 22l-9 3"/><path d="M33 13c-6 3-12 9-15 16"/><path d="M8 42c2-3 3-5 3-7"/></svg><span><strong>Poesía</strong> · <em>Abierto</em></span></li>
+            <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12c6-2 12-2 18 2v26c-6-4-12-4-18-2z"/><path d="M42 12c-6-2-12-2-18 2v26c6-4 12-4 18-2z"/><path d="M11 19c3-.5 6-.3 9 1M11 25c3-.5 6-.3 9 1M28 20c3-1.3 6-1.5 9-1M28 26c3-1.3 6-1.5 9-1"/></svg><span><strong>Narrativa</strong> · <em>Abierto</em></span></li>
+            <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c1 9 4 13 13 14-9 1-12 5-13 14-1-9-4-13-13-14 9-1 12-5 13-14z"/><path d="M38 30c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6z"/></svg><span><strong>Experimental</strong> · <em>Abierto</em></span></li>
           </ul>
         </div>
         <div class="bases">
-          <h2>Bases</h2>
-          <p>Recibimos obras inéditas, escritas en español, de <strong>mujeres caribeñas y latinoamericanas</strong>.</p>
-          <p>Temas que nos llaman: la memoria, la cuerpa, lo mágico.</p>
-          <p>En esta primera etapa pedimos solo una <strong>sinopsis</strong>, unas líneas sobre ti y <strong>10 páginas</strong> de la obra en PDF, compartidas como enlace (Google Drive, Dropbox o similar).</p>
+          <p>Recibimos obras inéditas, escritas en español, de <strong>mujeres caribeñas y latinoamericanas</strong>. Nos llaman la memoria, la cuerpa y lo mágico.</p>
+          <p>En esta primera etapa envíanos, en PDF:</p>
+          <ul class="lista-envio">
+            <li>una sinopsis de la obra,</li>
+            <li>unas líneas sobre ti,</li>
+            <li>10 páginas del texto.</li>
+          </ul>
+          <p>Escríbenos a <a class="correo" href="mailto:Yaknel@gmail.com?subject=Manuscrito%20%C2%B7%20T%C3%ADtulo%20de%20la%20obra%20%C2%B7%20G%C3%A9nero">Yaknel@gmail.com</a> e indica en el asunto el <strong>título de la obra</strong> y el <strong>género</strong>.</p>
           <p>Leemos con calma. Si tu obra conversa con nuestra línea editorial, te escribiremos para pedirte el manuscrito completo.</p>
-          <a class="boton amarillo" href="#enviar">Enviar manuscrito</a>
+          <a class="boton amarillo" href="mailto:Yaknel@gmail.com?subject=Manuscrito%20%C2%B7%20T%C3%ADtulo%20de%20la%20obra%20%C2%B7%20G%C3%A9nero">Enviar manuscrito</a>
         </div>
-      </div>
-    </section>
-
-    <section class="franja" id="enviar">
-      <div class="estrecho aparece">
-        <div class="centro">
-          <h2>Envía tu manuscrito</h2>
-          <p class="bajada">Completa el formulario. Te confirmaremos que lo recibimos.</p>
-        </div>
-        <form id="formulario" class="formulario" data-gracias="Gracias. Recibimos tu manuscrito y te escribiremos pronto." action="https://formsubmit.co/ajax/Yaknel@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="Nuevo manuscrito · Sigo aquí">
-          <input type="hidden" name="_template" value="table">
-          <div class="oculto" aria-hidden="true"><label for="web">No rellenar</label><input id="web" name="_honey" tabindex="-1" autocomplete="off"></div>
-          <div class="fila">
-            <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required autocomplete="name"></div>
-            <div><label for="email">Correo</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-          </div>
-          <div class="fila">
-            <div><label for="pais">País de origen</label><input id="pais" name="pais" required></div>
-            <div>
-              <label for="genero">Género</label>
-              <select id="genero" name="genero" required>
-                <option value="">Elige uno</option>
-                <option>Poesía</option>
-                <option>Narrativa</option>
-                <option>Proyecto experimental</option>
-              </select>
-            </div>
-          </div>
-          <div><label for="titulo">Título de la obra</label><input id="titulo" name="titulo" required></div>
-          <div><label for="sinopsis">Sinopsis de la obra y unas líneas sobre ti</label><textarea id="sinopsis" name="sinopsis" required></textarea></div>
-          <div><label for="enlace">Enlace a las 10 páginas (PDF en Google Drive, Dropbox o similar)</label><input id="enlace" name="enlace" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="drive.google.com/…" required></div>
-          <div class="casilla">
-            <input id="acepto" name="acepto" type="checkbox" required>
-            <label for="acepto">Confirmo que la obra es mía e inédita, y acepto que Sigo aquí guarde estos datos solo para leer mi manuscrito.</label>
-          </div>
-          <div><button class="boton amarillo" type="submit">Enviar manuscrito</button></div>
-          <div class="aviso" role="status" aria-live="polite"></div>
-        </form>
       </div>
     </section>
   </main>
