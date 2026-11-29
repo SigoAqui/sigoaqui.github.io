@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Envía tu manuscrito · Sigo aquí</title>
+  <meta name="description" content="Sigo aquí es una editorial independiente que publica a autoras, escritoras y poetas caribeñas y latinoamericanas.">
+  <meta property="og:title" content="Sigo aquí · Editorial independiente desde la diáspora">
+  <meta property="og:description" content="Dando luz a las voces de autoras caribeñas y latinoamericanas. Convocatoria abierta: poesía, narrativa y proyectos experimentales.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body id="arriba">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header id="cabecera">
+    <div class="contenedor barra">
+      <a class="logo" href="./#inicio">Sigo aquí</a>
+      <nav aria-label="Menú principal">
+        <button class="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+        <ul id="menu">
+          <li><a href="./#mision">Misión</a></li>
+          <li><a href="./#publicamos">Qué publicamos</a></li>
+          <li><a href="./#catalogo">Catálogo</a></li>
+          <li><a href="./#fundadora">Fundadora</a></li>
+          <li><a href="./#contacto">Contacto</a></li>
+          <li><a class="boton" href="#enviar">Envía tu manuscrito</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="portada portada-corta">
+      <div class="estrecho">
+        <span class="eco">manuscritos</span>
+        <h1>Queremos leerte</h1>
+        <p class="subtitulo">Envíanos una sinopsis y 10 páginas de tu obra.</p>
+      </div>
+    </section>
+
+    <section class="franja azul">
+      <div class="contenedor recepcion aparece">
+        <div>
+          <h2>Estado de recepción</h2>
+          <ul class="generos">
+            <li><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="var(--rosa)" stroke-width="6" stroke-linecap="round"><path d="M20 5v30M7 12l26 16M33 12L7 28"/></svg><div><h3>Poesía</h3><span class="estado-pill">Abierto</span></div></li>
+            <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c9 0 16 6 16 15 0 10-7 17-16 17S4 29 4 20 11 4 20 4z" fill="var(--mostaza)"/></svg><div><h3>Narrativa</h3><span class="estado-pill">Abierto</span></div></li>
+            <li><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="var(--lila)" stroke-width="7" stroke-linecap="round"><path d="M9 7c7 9 14 18 22 27M31 7C24 16 17 25 9 34"/></svg><div><h3>Experimental</h3><span class="estado-pill">Abierto</span></div></li>
+          </ul>
+        </div>
+        <div class="bases">
+          <h2>Bases</h2>
+          <p>Recibimos obras inéditas, escritas en español, de <strong>mujeres caribeñas y latinoamericanas</strong>.</p>
+          <p>Temas que nos llaman: la memoria, la cuerpa, lo mágico.</p>
+          <p>En esta primera etapa pedimos solo una <strong>sinopsis</strong>, unas líneas sobre ti y <strong>10 páginas</strong> de la obra en PDF, compartidas como enlace (Google Drive, Dropbox o similar).</p>
+          <p>Leemos con calma. Si tu obra conversa con nuestra línea editorial, te escribiremos para pedirte el manuscrito completo.</p>
+          <a class="boton amarillo" href="#enviar">Enviar manuscrito</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="franja" id="enviar">
+      <div class="estrecho aparece">
+        <div class="centro">
+          <h2>Envía tu manuscrito</h2>
+          <p class="bajada">Completa el formulario. Te confirmaremos que lo recibimos.</p>
+        </div>
+        <form id="formulario" class="formulario" data-gracias="Gracias. Recibimos tu manuscrito y te escribiremos pronto." action="https://formsubmit.co/ajax/Yaknel@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Nuevo manuscrito · Sigo aquí">
+          <input type="hidden" name="_template" value="table">
+          <div class="oculto" aria-hidden="true"><label for="web">No rellenar</label><input id="web" name="_honey" tabindex="-1" autocomplete="off"></div>
+          <div class="fila">
+            <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required autocomplete="name"></div>
+            <div><label for="email">Correo</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="fila">
+            <div><label for="pais">País de origen</label><input id="pais" name="pais" required></div>
+            <div>
+              <label for="genero">Género</label>
+              <select id="genero" name="genero" required>
+                <option value="">Elige uno</option>
+                <option>Poesía</option>
+                <option>Narrativa</option>
+                <option>Proyecto experimental</option>
+              </select>
+            </div>
+          </div>
+          <div><label for="titulo">Título de la obra</label><input id="titulo" name="titulo" required></div>
+          <div><label for="sinopsis">Sinopsis de la obra y unas líneas sobre ti</label><textarea id="sinopsis" name="sinopsis" required></textarea></div>
+          <div><label for="enlace">Enlace a las 10 páginas (PDF en Google Drive, Dropbox o similar)</label><input id="enlace" name="enlace" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="drive.google.com/…" required></div>
+          <div class="casilla">
+            <input id="acepto" name="acepto" type="checkbox" required>
+            <label for="acepto">Confirmo que la obra es mía e inédita, y acepto que Sigo aquí guarde estos datos solo para leer mi manuscrito.</label>
+          </div>
+          <div><button class="boton amarillo" type="submit">Enviar manuscrito</button></div>
+          <div class="aviso" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor pie">
+      <p style="margin:0">© <span id="anio">2026</span> Sigo aquí<br>Editorial independiente</p>
+      <ul>
+        <li><a href="aviso-legal.html">Aviso legal y privacidad</a></li>
+        <li><a href="manuscritos.html">Manuscritos</a></li>
+        <li><a href="./#contacto">Contacto</a></li>
+      </ul>
+      <a class="arriba" href="#arriba" aria-label="Volver arriba">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
