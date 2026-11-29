@@ -23,12 +23,6 @@
       --mostaza: #c8b439;
       --lila: #ac92ac;
       --tinta: #2d3b46;
-      --crema: #f7f3ea;
-      --azul-claro: #dfe6ec;
-      --verde-claro: #dde9e3;
-      --rosa-claro: #f3e4e4;
-      --mostaza-claro: #f4eecb;
-      --lila-claro: #ebe2eb;
       --titulos: 'Micky', Georgia, serif;
       --texto: 'Alegreya Sans', 'Trebuchet MS', Verdana, sans-serif;
       --menu: 'Montserrat', sans-serif;
@@ -77,9 +71,9 @@
 
     /* Botones */
     .boton { display: inline-block; background: var(--verde); color: #fff; border: 0; border-radius: 999px; padding: .75rem 1.6rem; font-family: var(--texto); font-size: 1.05rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: transform .3s cubic-bezier(.22,1,.36,1), background .25s; }
-    .boton:hover { transform: translateY(-2px); background: #4a7563; }
+    .boton:hover { transform: translateY(-2px); background: var(--rosa); }
     .boton.claro { background: #fff; color: var(--tinta); }
-    .boton.claro:hover { background: var(--crema); }
+    .boton.claro:hover { background: #fff; }
     .boton.contorno { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
     .boton.contorno:hover { background: rgb(255 255 255 / .15); }
 
@@ -91,12 +85,6 @@
     .rosa { background: var(--rosa); color: #fff; }
     .mostaza { background: var(--mostaza); color: var(--tinta); }
     .lila { background: var(--lila); color: var(--tinta); }
-    .crema { background: var(--crema); }
-    .azul-claro { background: var(--azul-claro); }
-    .verde-claro { background: var(--verde-claro); }
-    .rosa-claro { background: var(--rosa-claro); }
-    .mostaza-claro { background: var(--mostaza-claro); }
-    .lila-claro { background: var(--lila-claro); }
 
     /* Portada */
     .portada { padding-block: clamp(5rem, 14vw, 9rem); text-align: center; position: relative; overflow: hidden; isolation: isolate; }
@@ -117,7 +105,7 @@
     /* Misión: texto + bloque de color */
     .partido { display: grid; gap: 2.5rem; align-items: center; }
     @media (min-width: 900px) { .partido { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
-    .temas { color: var(--rosa); list-style: none; padding: 0; margin: 0; font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.5; }
+    .temas { color: var(--mostaza); list-style: none; padding: 0; margin: 0; font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.5; }
     .cita { font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.3; margin: 0; }
 
     /* Tarjetas */
@@ -126,19 +114,16 @@
     .tarjeta { padding: 2rem 1.75rem; text-align: left; transition: transform .4s cubic-bezier(.22,1,.36,1); }
     .tarjeta:hover { transform: translateY(-4px); }
     .tarjeta p:last-child { margin-bottom: 0; }
-    .tarjeta.verde-claro h3 { color: var(--verde); }
-    .tarjeta.lila-claro h3 { color: #8a6b8a; }
-    .tarjeta.mostaza-claro h3 { color: #8f7f16; }
 
     /* Convocatoria */
     .requisitos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; text-align: left; }
     .requisitos li { padding-left: 1.6rem; position: relative; }
-    .requisitos li::before { content: '✳'; position: absolute; left: 0; color: var(--rosa); }
+    .requisitos li::before { content: '✳'; position: absolute; left: 0; color: var(--mostaza); }
     form { display: grid; gap: 1.1rem; margin-top: 2.5rem; text-align: left; }
     .fila { display: grid; gap: 1.1rem; }
     @media (min-width: 640px) { .fila { grid-template-columns: 1fr 1fr; } }
     label { display: block; font-family: var(--menu); font-size: .85rem; margin-bottom: .35rem; }
-    input, select, textarea { width: 100%; font: inherit; font-size: 1.05rem; color: var(--tinta); background: #fff; border: 1.5px solid #d9d3c5; border-radius: 0; padding: .7rem .8rem; }
+    input, select, textarea { width: 100%; font: inherit; font-size: 1.05rem; color: var(--tinta); background: #fff; border: 1.5px solid #fff; border-radius: 0; padding: .7rem .8rem; }
     input:focus, select:focus, textarea:focus { border-color: var(--verde); outline: none; }
     textarea { min-height: 8rem; resize: vertical; }
     .casilla { display: flex; gap: .7rem; align-items: flex-start; font-size: 1rem; }
@@ -159,7 +144,6 @@
 
     /* Fundadora */
     .fundadora { display: grid; gap: 2.5rem; align-items: center; }
-    .fundadora h2 { color: var(--azul); }
     .fundadora img { width: min(240px, 70%); margin-inline: auto; height: auto; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 12px 12px 0 var(--rosa); }
     @media (min-width: 860px) { .fundadora { grid-template-columns: auto 1fr; gap: 4rem; max-width: 900px; } }
 
@@ -217,7 +201,7 @@
     </section>
 
     <!-- MISIÓN -->
-    <section class="franja rosa-claro" id="mision">
+    <section class="franja rosa" id="mision">
       <div class="contenedor partido aparece">
         <div>
           <span class="etiqueta">Misión</span>
@@ -243,15 +227,15 @@
         <h2>Tres caminos para empezar</h2>
         <p class="bajada estrecho">Abrimos primero para poesía, narrativa y proyectos experimentales.</p>
         <div class="tarjetas">
-          <article class="tarjeta verde-claro">
+          <article class="tarjeta verde">
             <h3>Poesía</h3>
             <p>Poemarios, series y libros de poemas con una voz propia.</p>
           </article>
-          <article class="tarjeta lila-claro">
+          <article class="tarjeta lila">
             <h3>Narrativa</h3>
             <p>Cuento, novela corta, autoficción y prosa poética.</p>
           </article>
-          <article class="tarjeta mostaza-claro">
+          <article class="tarjeta mostaza">
             <h3>Experimental</h3>
             <p>Textos híbridos, visuales o que no caben en un solo género.</p>
           </article>
@@ -260,10 +244,10 @@
     </section>
 
     <!-- CONVOCATORIA -->
-    <section class="franja azul-claro" id="convocatoria">
+    <section class="franja azul" id="convocatoria">
       <div class="estrecho centro aparece">
         <h2>Convocatoria abierta</h2>
-        <p class="bajada" style="color: var(--rosa); font-weight: 400;">Envíanos una sinopsis y 10 páginas de tu obra.</p>
+        <p class="bajada" style="color: var(--mostaza); font-weight: 400;">Envíanos una sinopsis y 10 páginas de tu obra.</p>
         <ul class="requisitos">
           <li>Recibimos obras de <strong>mujeres caribeñas y latinoamericanas</strong>.</li>
           <li>Géneros: <strong>poesía</strong>, <strong>narrativa</strong> o <strong>proyectos experimentales</strong>.</li>
@@ -321,7 +305,7 @@
     </section>
 
     <!-- FUNDADORA -->
-    <section class="franja mostaza-claro" id="fundadora">
+    <section class="franja mostaza" id="fundadora">
       <div class="contenedor fundadora aparece">
         <img src="img/yaknel.jpg" alt="Retrato de Yaknel Elorza" width="480" height="600">
         <div>
@@ -334,7 +318,7 @@
     </section>
 
     <!-- CONTACTO -->
-    <section class="franja lila-claro" id="contacto">
+    <section class="franja lila" id="contacto">
       <div class="estrecho centro aparece">
         <span class="etiqueta">Contacto</span>
         <h2>Contáctanos</h2>
