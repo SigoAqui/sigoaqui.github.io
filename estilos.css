@@ -93,7 +93,8 @@ nav a.boton { padding: .5rem 1.1rem; color: #fff; }
 
 /* Misión: texto + bloque de color */
 .partido { display: grid; gap: 2.5rem; align-items: center; }
-@media (min-width: 900px) { .partido { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
+@media (min-width: 900px) { .partido { grid-template-columns: 1.7fr 1fr; gap: 4rem; } }
+.mueve { text-align: center; }
 #mision h2 { color: var(--rosa); }
 #mision em { color: var(--azul); font-weight: 500; }
 .temas { color: var(--verde); list-style: none; padding: 0; margin: 0; font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.5; }
