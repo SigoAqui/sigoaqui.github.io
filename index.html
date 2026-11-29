@@ -89,11 +89,12 @@
 
     /* Portada */
     .portada { padding-block: clamp(5rem, 14vw, 9rem); text-align: center; position: relative; overflow: hidden; isolation: isolate; }
-    .portada::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('img/portada.jpg') center / cover no-repeat; opacity: .38; transform: scale(1.04); animation: respira 24s ease-in-out infinite alternate; }
-    .portada::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgb(255 255 255 / .82) 0%, rgb(255 255 255 / .55) 45%, rgb(255 255 255 / .1) 100%); }
+    .portada::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('img/portada.jpg') center / cover no-repeat; opacity: .9; filter: saturate(1.25) brightness(1.04); transform: scale(1.04); animation: respira 24s ease-in-out infinite alternate; }
+    .portada::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 55% 50% at center, rgb(255 255 255 / .8) 0%, rgb(255 255 255 / .4) 60%, rgb(255 255 255 / 0) 100%); }
     @keyframes respira { to { transform: scale(1.1) translateY(-1.5%); } }
     @media (prefers-reduced-motion: reduce) { .portada::before { animation: none; } }
     .portada h1 { color: var(--verde); }
+    .portada h1, .portada .eco, .portada .subtitulo { text-shadow: 0 0 18px #fff, 0 0 6px #fff, 0 0 2px #fff; }
     .portada .eco { font-family: var(--titulos); color: var(--rosa); font-size: clamp(1.2rem, 2.4vw, 1.6rem); display: block; margin-bottom: 1rem; }
     .portada .subtitulo { max-width: 40ch; margin: 0 auto 2rem; }
     .portada .botones { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
