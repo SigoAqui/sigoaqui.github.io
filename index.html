@@ -153,9 +153,35 @@
     @media (min-width: 860px) { .fundadora { grid-template-columns: auto 1fr; gap: 4rem; max-width: 900px; } }
 
     /* Pie */
-    footer { background: var(--azul); color: #fff; padding-block: 3rem; font-size: 1rem; }
+    footer { background: var(--mostaza); color: var(--tinta); padding-block: 2rem; font-size: .95rem; font-family: var(--menu); }
     footer .pie { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center; }
-    footer .logo { color: #fff; }
+    .arriba { width: 3rem; height: 3rem; border-radius: 50%; background: var(--azul); color: #fff; display: grid; place-items: center; opacity: 1 !important; transition: transform .3s; }
+    .arriba:hover { transform: translateY(-3px); }
+    .arriba svg { width: 1.4rem; }
+
+    /* Cómo trabajamos */
+    .trabajo { display: grid; gap: 3rem; }
+    @media (min-width: 900px) { .trabajo { grid-template-columns: 1fr 2.6fr; gap: 4rem; align-items: center; } }
+    .trabajo-intro .bajada { margin: 0; }
+    .trabajo-puntos { display: grid; gap: 2.5rem 3rem; }
+    @media (min-width: 700px) { .trabajo-puntos { grid-template-columns: 1fr 1fr; } }
+    .punto-cabeza { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; }
+    .icono { width: 3rem; height: 3rem; flex: none; color: #fff; }
+    .linea { flex: 1; height: 4px; background: var(--mostaza); transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.22,1,.36,1) .3s; }
+    .visible .linea { transform: scaleX(1); }
+    .punto p { margin: 0; }
+
+    /* Newsletter y redes */
+    .noticias { padding-block: 4rem; }
+    .noticias h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+    .noticias-grid { display: grid; gap: 3rem; }
+    @media (min-width: 800px) { .noticias-grid { grid-template-columns: 1.3fr 1fr; } }
+    .enlace-subrayado { display: inline-block; font-weight: 500; font-size: 1.2rem; text-decoration: none; padding-bottom: .2rem; border-bottom: 4px solid var(--mostaza); }
+    .enlace-subrayado:hover { color: var(--mostaza); }
+    .redes { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+    .redes a { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; font-weight: 500; }
+    .redes a:hover { color: var(--mostaza); }
+    .redes svg { width: 1.7rem; height: 1.7rem; }
     footer ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
     footer a { text-decoration: none; opacity: .85; }
     footer a:hover { opacity: 1; }
@@ -165,6 +191,7 @@
     .aparece.visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .linea { transform: none; transition: none; }
       .aparece { opacity: 1; transform: none; transition: none; }
       .boton, .tarjeta, .logo { transition: none; }
     }
@@ -221,6 +248,34 @@
             <li>La cuerpa</li>
             <li>Lo mágico</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO TRABAJAMOS -->
+    <section class="franja verde" id="como-trabajamos">
+      <div class="contenedor trabajo aparece">
+        <div class="trabajo-intro">
+          <h2>Libros hechos con tiempo, cuerpo y cuidado</h2>
+          <p class="bajada">Así trabajamos en Sigo aquí.</p>
+        </div>
+        <div class="trabajo-puntos">
+          <div class="punto">
+            <div class="punto-cabeza"><svg class="icono" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c6-2 12-2 18 2v28c-6-4-12-4-18-2z"/><path d="M42 10c-6-2-12-2-18 2v28c6-4 12-4 18-2z"/><path d="M11 17l8 1M11 23l8 1M11 29l8 1M29 18l8-1M29 24l8-1M29 30l8-1"/></svg><span class="linea"></span></div>
+            <p>Cada libro tiene su propio ritmo. Lo editamos sin prisa, cuidando cada palabra y cada silencio.</p>
+          </div>
+          <div class="punto">
+            <div class="punto-cabeza"><svg class="icono" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41C10 31 5 24 5 17a9 9 0 0 1 19-4 9 9 0 0 1 19 4c0 7-5 14-19 24z"/></svg><span class="linea"></span></div>
+            <p>Acompañamos a cada autora desde el primer borrador hasta mucho después de que el libro sale al mundo.</p>
+          </div>
+          <div class="punto">
+            <div class="punto-cabeza"><svg class="icono" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v18"/><path d="M24 24c-6 2-9 7-10 16M24 24c6 2 9 7 10 16M24 24v18"/><path d="M14 40c-3 0-5 1-7 2M34 40c3 0 5 1 7 2"/><circle cx="24" cy="6" r="2"/></svg><span class="linea"></span></div>
+            <p>Trabajamos desde la diáspora, con raíces en la Caribe, tejiendo puentes entre quienes escriben y quienes leen, estén donde estén.</p>
+          </div>
+          <div class="punto">
+            <div class="punto-cabeza"><svg class="icono" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 6c-10 3-18 12-22 24l-3 9 9-3c12-4 21-12 24-22-3-2-5-4-8-8z"/><path d="M13 39L30 22"/><path d="M6 43c5-1 9-1 14 0"/></svg><span class="linea"></span></div>
+            <p>Pensamos cada portada como una obra: libros bellos, hechos para tocarse, regalarse y guardarse.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -344,17 +399,41 @@
       </div>
     </section>
 
+    <!-- NEWSLETTER Y REDES -->
+    <section class="franja azul noticias" id="noticias">
+      <div class="contenedor noticias-grid aparece">
+        <div>
+          <h2>Recibe nuestras novedades</h2>
+          <p class="bajada">Convocatorias, nuevos libros y lecturas, directo en tu correo.</p>
+          <a class="enlace-subrayado" href="https://yaknel.substack.com/subscribe" target="_blank" rel="noopener">Suscríbete</a>
+        </div>
+        <div>
+          <h2>Síguenos en redes</h2>
+          <ul class="redes">
+            <li><a href="https://www.instagram.com/sigoaquieditorial/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              sigoaquieditorial</a></li>
+            <li><a href="#contacto">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              Escríbenos</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
     <div class="contenedor pie">
-      <a class="logo" href="#inicio">Sigo aquí</a>
+      <p style="margin:0">© <span id="anio">2026</span> Sigo aquí<br>Editorial independiente</p>
       <ul>
+        <li><a href="aviso-legal.html">Aviso legal y privacidad</a></li>
         <li><a href="#convocatoria">Convocatoria</a></li>
         <li><a href="#contacto">Contacto</a></li>
-        <li><a href="https://yaknel.substack.com" target="_blank" rel="noopener">Substack</a></li>
       </ul>
-      <p style="margin:0">© <span id="anio">2026</span> Sigo aquí · Editorial independiente</p>
+      <a class="arriba" href="#inicio" aria-label="Volver arriba">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+      </a>
     </div>
   </footer>
 
