@@ -121,10 +121,18 @@
     .tarjeta p:last-child { margin-bottom: 0; }
 
     /* Convocatoria */
-    .requisitos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; text-align: left; }
-    .requisitos li { padding-left: 1.6rem; position: relative; }
-    .requisitos li::before { content: '✳'; position: absolute; left: 0; color: var(--mostaza); }
-    form { display: grid; gap: 1.1rem; margin-top: 2.5rem; text-align: left; }
+    .recepcion { display: grid; gap: 2rem 4rem; margin-top: 2.5rem; }
+    @media (min-width: 820px) { .recepcion { grid-template-columns: 1fr 1.4fr; align-items: start; } }
+    .recepcion h3 { font-size: 1.25rem; margin-bottom: 1.2rem; }
+    .estado { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+    .estado li { display: flex; align-items: center; gap: 1.2rem; font-size: 1.15rem; }
+    .estado svg { width: 2.4rem; height: 2.4rem; flex: none; fill: none; }
+    .estado svg path[fill] { fill: var(--mostaza); }
+    .estado span { text-transform: uppercase; letter-spacing: .04em; font-family: var(--menu); font-size: .95rem; }
+    .estado strong { font-weight: 400; color: var(--mostaza); }
+    .bases p { margin: 0 0 .8rem; }
+    #convocatoria { padding-block: 4.5rem; }
+    form { display: grid; gap: .9rem; margin-top: 2.5rem; text-align: left; }
     .fila { display: grid; gap: 1.1rem; }
     @media (min-width: 640px) { .fila { grid-template-columns: 1fr 1fr; } }
     label { display: block; font-family: var(--menu); font-size: .85rem; margin-bottom: .35rem; }
@@ -295,18 +303,29 @@
 
     <!-- CONVOCATORIA -->
     <section class="franja azul" id="convocatoria">
-      <div class="estrecho centro aparece">
-        <h2>Convocatoria abierta</h2>
-        <p class="bajada" style="color: var(--mostaza); font-weight: 400;">Envíanos una sinopsis y 10 páginas de tu obra.</p>
-        <ul class="requisitos">
-          <li>Recibimos obras de <strong>mujeres caribeñas y latinoamericanas</strong>.</li>
-          <li>Géneros: <strong>poesía</strong>, <strong>narrativa</strong> o <strong>proyectos experimentales</strong>.</li>
-          <li>Temas que nos llaman: la memoria, la cuerpa, lo mágico.</li>
-          <li>Obras inéditas, escritas en español.</li>
-          <li>En esta primera etapa pedimos solo una <strong>sinopsis</strong> y <strong>10 páginas</strong> de la obra, en PDF.</li>
-          <li>Si tu obra conversa con nuestra línea editorial, te escribiremos para pedirte el manuscrito completo.</li>
-        </ul>
-
+      <div class="contenedor aparece">
+        <div class="centro">
+          <h2>Manuscritos</h2>
+          <p class="bajada" style="color: var(--mostaza); font-weight: 400;">En Sigo aquí queremos leerte.</p>
+        </div>
+        <div class="recepcion">
+          <div>
+            <h3>Estado de recepción</h3>
+            <ul class="estado">
+              <li><svg viewBox="0 0 40 40" aria-hidden="true" stroke="var(--rosa)" stroke-width="6" stroke-linecap="round"><path d="M20 5v30M7 12l26 16M33 12L7 28"/></svg><span><strong>Poesía:</strong> abierto</span></li>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c9 0 16 6 16 15 0 10-7 17-16 17S4 29 4 20 11 4 20 4z" fill="var(--mostaza)"/></svg><span><strong>Narrativa:</strong> abierto</span></li>
+              <li><svg viewBox="0 0 40 40" aria-hidden="true" stroke="var(--lila)" stroke-width="7" stroke-linecap="round"><path d="M9 7c7 9 14 18 22 27M31 7C24 16 17 25 9 34"/></svg><span><strong>Experimental:</strong> abierto</span></li>
+            </ul>
+          </div>
+          <div class="bases">
+            <p>Recibimos obras inéditas, escritas en español, de <strong>mujeres caribeñas y latinoamericanas</strong>.</p>
+            <p>Temas que nos llaman: la memoria, la cuerpa, lo mágico.</p>
+            <p>Por ahora pedimos solo una <strong>sinopsis</strong>, unas líneas sobre ti y <strong>10 páginas</strong> de la obra en PDF.</p>
+            <p>Si tu obra conversa con nuestra línea editorial, te escribiremos para pedirte el manuscrito completo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="estrecho">
         <!-- Los formularios llegan al correo vía FormSubmit. Tras activarlo, cambia el correo de la URL por el código que te envían. -->
         <form id="formulario" class="formulario" data-gracias="Gracias. Recibimos tu propuesta y te escribiremos pronto." action="https://formsubmit.co/ajax/Yaknel@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Nueva propuesta · Sigo aquí">
