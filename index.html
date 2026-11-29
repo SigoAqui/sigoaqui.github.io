@@ -72,6 +72,10 @@
     /* Botones */
     .boton { display: inline-block; background: var(--verde); color: #fff; border: 0; border-radius: 999px; padding: .75rem 1.6rem; font-family: var(--texto); font-size: 1.05rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: transform .3s cubic-bezier(.22,1,.36,1), background .25s; }
     .boton:hover { transform: translateY(-2px); background: var(--rosa); }
+    .boton.rosa-cta { background: var(--rosa); }
+    .boton.rosa-cta:hover { background: var(--verde); }
+    .boton.amarillo { background: var(--mostaza); color: var(--tinta); }
+    .boton.amarillo:hover { background: #fff; }
     .boton.claro { background: #fff; color: var(--tinta); }
     .boton.claro:hover { background: #fff; }
     .boton.contorno { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
@@ -92,8 +96,7 @@
     .portada::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 55% 50% at center, rgb(255 255 255 / .8) 0%, rgb(255 255 255 / .4) 60%, rgb(255 255 255 / 0) 100%); }
     @keyframes respira { to { transform: scale(1.1) translateY(-1.5%); } }
     @media (prefers-reduced-motion: reduce) { .portada::before { animation: none; } }
-    .portada h1 { color: var(--azul); }
-    .portada h1 em { font-style: normal; color: var(--rosa); }
+    .portada h1 { color: var(--rosa); }
     .portada h1, .portada .eco, .portada .subtitulo { text-shadow: 0 0 18px #fff, 0 0 6px #fff, 0 0 2px #fff; }
     .portada .eco { font-family: var(--titulos); color: var(--verde); font-size: clamp(1.2rem, 2.4vw, 1.6rem); display: block; margin-bottom: 1rem; }
     .portada .subtitulo { max-width: 40ch; margin: 0 auto 2rem; }
@@ -105,7 +108,8 @@
     /* Misión: texto + bloque de color */
     .partido { display: grid; gap: 2.5rem; align-items: center; }
     @media (min-width: 900px) { .partido { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
-    .temas { color: var(--mostaza); list-style: none; padding: 0; margin: 0; font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.5; }
+    #mision h2 { color: var(--verde); }
+    .temas { color: var(--verde); list-style: none; padding: 0; margin: 0; font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.5; }
     .cita { font-family: var(--titulos); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.3; margin: 0; }
 
     /* Tarjetas */
@@ -191,10 +195,10 @@
     <section class="portada" id="inicio">
       <div class="estrecho">
         <span class="eco">editorial independiente</span>
-        <h1>Sigo <em>aquí</em></h1>
+        <h1>Sigo aquí</h1>
         <p class="subtitulo">Dando luz a las voces de autoras caribeñas y latinoamericanas.</p>
         <div class="botones">
-          <a class="boton" href="#convocatoria">Convocatoria abierta</a>
+          <a class="boton rosa-cta" href="#convocatoria">Convocatoria abierta</a>
           <a class="boton contorno" href="#mision">Conoce el proyecto</a>
         </div>
       </div>
@@ -284,7 +288,7 @@
             <input id="acepto" name="acepto" type="checkbox" required>
             <label for="acepto">Confirmo que la obra es mía e inédita, y acepto que Sigo aquí guarde estos datos solo para leer mi propuesta.</label>
           </div>
-          <div><button class="boton" type="submit">Enviar propuesta</button></div>
+          <div><button class="boton amarillo" type="submit">Enviar propuesta</button></div>
           <div class="aviso" role="status" aria-live="polite"></div>
         </form>
       </div>
