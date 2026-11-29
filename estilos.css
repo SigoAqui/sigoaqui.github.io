@@ -171,14 +171,14 @@ footer .pie { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: spac
   .proceso::before { content: ''; position: absolute; top: 3rem; left: 12%; right: 12%; border-top: 2px dashed #fff; z-index: 0; }
 }
 .proceso li { position: relative; z-index: 1; }
-.circulo { width: 6rem; height: 6rem; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 1.3rem; background: #fff; box-shadow: 0 0 0 8px var(--rosa); transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.circulo { width: 6rem; height: 6rem; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 1.3rem; box-shadow: 0 0 0 5px #fff, 0 0 0 13px var(--rosa); transition: transform .5s cubic-bezier(.22,1,.36,1); }
 .circulo svg { width: 2.9rem; height: 2.9rem; }
-#proceso .circulo.verde { color: var(--verde); }
-#proceso .circulo.rosa { color: var(--rosa); }
-#proceso .circulo.azul { color: var(--azul); }
-#proceso .circulo.mostaza { color: var(--mostaza); }
+#proceso .circulo { color: #fff; }
+#proceso .circulo.mostaza { color: var(--tinta); }
+#proceso h2 { color: var(--mostaza); font-size: clamp(2.2rem, 4.5vw, 3.2rem); }
+#proceso .etiqueta { color: var(--tinta); }
 .proceso li:hover .circulo { transform: rotate(-6deg) scale(1.06); }
-.proceso h3 { color: var(--mostaza); margin-bottom: .5rem; }
+.proceso h3 { color: #fff; font-size: 1.5rem; margin-bottom: .5rem; }
 .proceso p { margin: 0 auto; max-width: 30ch; }
 
 /* Newsletter y redes */
